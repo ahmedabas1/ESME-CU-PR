@@ -18,6 +18,15 @@ export interface User {
   parentId?: string; // Who is their direct manager
   avatar?: string;
   pin?: string; // Login Access Code
+  isOnline?: boolean; // Live status
+  lastAction?: string; // What are they doing right now?
+  lastActiveTime?: number;
+}
+
+export interface TaskHistory {
+  timestamp: number;
+  note: string;
+  by: string; // Name of user
 }
 
 export interface Task {
@@ -29,6 +38,7 @@ export interface Task {
   dueDate: string; // ISO Date
   status: 'pending' | 'in-progress' | 'completed';
   priority: 'low' | 'medium' | 'high';
+  history?: TaskHistory[]; // Log of changes
 }
 
 export interface PerformanceData {
@@ -71,5 +81,22 @@ export interface AIAlert {
   read: boolean;
 }
 
+// Strategy Types
+export interface StrategyTaskItem {
+  id: string;
+  time: string;
+  title: string;
+  desc: string;
+}
+
+export interface StrategyDay {
+  day: number;
+  title: string;
+  focus: string;
+  icon?: any;
+  tasks: StrategyTaskItem[];
+  kpis: string[];
+}
+
 // Added 'packages' and 'toolkit' to ViewState
-export type ViewState = 'dashboard' | 'strategy' | 'teams' | 'ai-assistant' | 'calendar' | 'tasks' | 'packages' | 'toolkit';
+export type ViewState = 'dashboard' | 'strategy' | 'teams' | 'ai-assistant' | 'calendar' | 'tasks' | 'packages' | 'toolkit' | 'operations-center';

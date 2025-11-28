@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { LayoutDashboard, CalendarDays, Users2, ScrollText, DollarSign, Menu, X, Bot, CalendarClock, User } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, Users2, ScrollText, DollarSign, Menu, X, Bot, CalendarClock, User, Activity } from 'lucide-react';
 import Dashboard from './components/Dashboard';
 import Strategy from './components/Strategy';
 import Teams from './components/Teams';
@@ -9,6 +9,7 @@ import Packages from './components/Packages';
 import Login from './components/Login';
 import AIAssistant from './components/AIAssistant';
 import SmartCalendar from './components/SmartCalendar';
+import OperationsCenter from './components/OperationsCenter';
 import { ViewState } from './types';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 
@@ -23,6 +24,7 @@ const AppContent: React.FC = () => {
 
   const menuItems = [
     { id: 'dashboard', label: 'لوحة القيادة', icon: LayoutDashboard },
+    { id: 'operations-center', label: 'غرفة العمليات', icon: Activity, hidden: currentUser.role === 'Member' }, // Hidden for members
     { id: 'strategy', label: 'الخطة (3 أيام)', icon: CalendarDays },
     { id: 'calendar', label: 'المهام والتقويم', icon: CalendarClock },
     { id: 'ai-assistant', label: 'المساعد الذكي', icon: Bot, highlight: true },
@@ -34,6 +36,7 @@ const AppContent: React.FC = () => {
   const renderContent = () => {
     switch (activeView) {
       case 'dashboard': return <Dashboard />;
+      case 'operations-center': return <OperationsCenter />;
       case 'strategy': return <Strategy />;
       case 'teams': return <Teams />;
       case 'packages': return <Packages />;
@@ -65,7 +68,7 @@ const AppContent: React.FC = () => {
         </div>
         
         <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-          {menuItems.map((item) => (
+          {menuItems.filter(item => !item.hidden).map((item) => (
             <button
               key={item.id}
               onClick={() => setActiveView(item.id as ViewState)}
@@ -95,7 +98,7 @@ const AppContent: React.FC = () => {
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 bg-slate-900 z-20 pt-20 px-4 space-y-2 animate-fade-in overflow-y-auto pb-10">
-           {menuItems.map((item) => (
+           {menuItems.filter(item => !item.hidden).map((item) => (
             <button
               key={item.id}
               onClick={() => {
